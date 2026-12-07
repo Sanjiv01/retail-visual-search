@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/datasets/sanjivsridhar01/retail-visual-search-index"><img alt="Prebuilt index on the Hugging Face Hub" src="https://img.shields.io/badge/prebuilt%20index-Hugging%20Face%20Hub-ffcc4d?logo=huggingface&logoColor=black"></a>
+  <a href="https://huggingface.co/datasets/sanjivsridhar01/retail-visual-search-index"><img alt="Prebuilt index on the Hugging Face Hub" src="docs/img/badges/index.svg"></a>
   <a href="https://github.com/Sanjiv01/retail-visual-search/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/Sanjiv01/retail-visual-search/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
-  <img alt="Embeddings" src="https://img.shields.io/badge/embeddings-CLIP%20%7C%20SigLIP%202%20%7C%20DINOv2-257de0">
-  <img alt="Indexes" src="https://img.shields.io/badge/indexes-FAISS%20%7C%20pgvector-00b894">
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-lightgrey"></a>
+  <img alt="Python 3.11+" src="docs/img/badges/python.svg">
+  <img alt="Embeddings" src="docs/img/badges/embeddings.svg">
+  <img alt="Indexes" src="docs/img/badges/indexes.svg">
+  <a href="LICENSE"><img alt="MIT licence" src="docs/img/badges/licence.svg"></a>
 </p>
 
 Upload a photo of a pharmacy or grocery product and get back the ten most visually similar products from a
