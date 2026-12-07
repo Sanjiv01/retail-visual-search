@@ -254,6 +254,65 @@ def fig_dataset(mode: str) -> None:
     save(fig, "dataset", mode)
 
 
+def fig_pipeline(metrics: dict, mode: str) -> None:
+    """The two paths through the system: building the index offline, answering a query online."""
+    from matplotlib.patches import FancyBboxPatch
+
+    t = THEMES[mode]
+    models = metrics["models"].values()
+    cpu = [m["embed_latency_ms"]["cpu"]["p50"] for m in models]
+    gpu = [m["embed_latency_ms"]["gpu"]["p50"] for m in models]
+    lat = [m["sets"]["phone"][b]["latency_ms_p50"] for m in models for b in ("faiss-flat", "faiss-hnsw", "pgvector-hnsw")]
+    n = next(iter(models))["sets"]["phone"]["faiss-flat"].get("n_gallery", 10_000)
+
+    fig, ax = plt.subplots(figsize=(11, 4.85))
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    ax.set_xlim(0, 100), ax.set_ylim(0, 44), ax.set_aspect("equal"), ax.axis("off")
+    accent, tint = t["models"]["clip"], t["seq"][0]
+
+    def box(x, y, w, h, title, sub="", fill=None, edge=None):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=1.1",
+                                    facecolor=fill or t["surface"], edgecolor=edge or t["axis"], linewidth=1.1, zorder=2))
+        lines = sub.count(chr(10)) + 1 if sub else 0
+        ax.text(x, y + (1.0 + 0.75 * (lines - 1) if sub else 0), title, ha="center", va="center", fontsize=10.5,
+                fontweight="semibold", color=t["ink"], zorder=3)
+        if sub:
+            ax.text(x, y - 1.05, sub, ha="center", va="center", fontsize=8.8, color=t["ink2"], linespacing=1.35, zorder=3)
+
+    def arrow(x0, y0, x1, y1, dashed=False):
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=1,
+                    arrowprops=dict(arrowstyle="-|>", color=t["ink2"], lw=1.2, shrinkA=0, shrinkB=0,
+                                    linestyle=(0, (4, 3)) if dashed else "solid"))
+
+    c1, c2, c3, c4, c5, w = 9.5, 30, 50.5, 71.5, 91.5, 17
+    top, bot = 30.5, 7
+    ax.text(1, 42.6, "OFFLINE  ·  BUILD THE INDEX", fontsize=9, fontweight="semibold", color=t["ink2"], va="center")
+    box(c1, top, w, 10, "Product images", f"{n:,} front-of-pack photos\nOpen Food Facts +\nOpen Beauty Facts")
+    box(c2, top, w, 10, "Vision encoder", "CLIP · SigLIP 2 · DINOv2\nGPU, batches of 64", fill=tint, edge=accent)
+    box(c3, top, w, 10, "Unit-length vectors", "float32, L2-normalised\none .npy per model")
+    for y, (name, sub) in zip((38, 30.5, 23), (("FAISS Flat", "exact"), ("FAISS HNSW", "M=32, efSearch=64"),
+                                               ("pgvector HNSW", "Postgres 17, m=16"))):
+        box(c4, y, w, 6, name, sub)
+        arrow(c3 + w / 2, top, c4 - w / 2, y)
+    arrow(c1 + w / 2, top, c2 - w / 2, top), arrow(c2 + w / 2, top, c3 - w / 2, top)
+
+    ax.text(1, 14.6, "ONLINE  ·  ANSWER A QUERY", fontsize=9, fontweight="semibold", color=t["ink2"], va="center")
+    box(c1, bot, w, 8, "Uploaded photo", "phone, webcam or file")
+    box(c2, bot, w, 8, "Same encoder", f"{min(cpu):.0f}-{max(cpu):.0f} ms CPU · {min(gpu):.0f}-{max(gpu):.0f} ms GPU",
+        fill=tint, edge=accent)
+    box(c3, bot, w, 8, "Query vector", "512-d or 768-d")
+    box(c4, bot, w, 8, "Top 10 by cosine", f"{min(lat):.1f}-{max(lat):.0f} ms", fill=tint, edge=accent)
+    box(c5, bot, 15, 8, "Ranked products", "score + latency")
+    for a, b in ((c1, c2), (c2, c3), (c3, c4)):
+        arrow(a + w / 2, bot, b - w / 2, bot)
+    arrow(c4 + w / 2, bot, c5 - 7.5, bot)
+    ax.add_patch(FancyBboxPatch((c4 - w / 2 - 1.3, 18.7), w + 2.6, 23.6, boxstyle="round,pad=0,rounding_size=1.6",
+                                facecolor="none", edgecolor=t["axis"], linewidth=0.9, linestyle=(0, (4, 3)), zorder=1))
+    arrow(c4, 18.7, c4, bot + 4, dashed=True)
+    ax.text(c4 + 1.2, 14.9, "one backend searched per query", fontsize=8.8, color=t["ink2"], va="center")
+    save(fig, "pipeline", mode)
+
+
 # --------------------------------------------------------------------------- image grids
 def font(size: int, bold: bool = False):
     for name in (("segoeuib.ttf", "arialbd.ttf") if bold else ("segoeui.ttf", "arial.ttf")):
@@ -396,6 +455,7 @@ def main() -> None:
         fig_latency(metrics, mode)
         fig_robustness(rob, metrics, mode)
         fig_dataset(mode)
+        fig_pipeline(metrics, mode)
         if scale_p.exists():
             fig_scale(json.loads(scale_p.read_text()), mode)
         if picks:

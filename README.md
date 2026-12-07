@@ -49,25 +49,10 @@ Three things the numbers say:
 
 ## How it works
 
-```mermaid
-flowchart LR
-  subgraph offline["Offline: build the index"]
-    A["Open Food Facts +<br/>Open Beauty Facts<br/>10,000 product images"] --> B["Vision encoder<br/>CLIP · SigLIP 2 · DINOv2<br/>GPU, batches of 64"]
-    B --> C["L2-normalised<br/>float32 vectors<br/>.npy per model"]
-    C --> D1[("FAISS Flat<br/>exact")]
-    C --> D2[("FAISS HNSW<br/>M=32")]
-    C --> D3[("pgvector HNSW<br/>Postgres 17")]
-  end
-  subgraph online["Online: answer a query"]
-    U["Uploaded photo"] --> E["Same encoder<br/>39-161 ms CPU"]
-    E --> Q["Query vector"]
-    Q --> S{"Top-10 by<br/>cosine similarity<br/>0.5-4 ms"}
-    S --> R["Ranked products<br/>score + latency"]
-  end
-  D1 -.-> S
-  D2 -.-> S
-  D3 -.-> S
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline_dark.png">
+  <img src="docs/img/pipeline_light.png" alt="Offline: product images are embedded by a vision encoder into unit-length vectors and indexed in FAISS Flat, FAISS HNSW and pgvector HNSW. Online: an uploaded photo goes through the same encoder and the top ten by cosine similarity are returned with scores and latency." width="100%">
+</picture>
 
 Vectors are unit length everywhere, so inner product equals cosine similarity and all backends return the
 same, directly comparable scores. [`rvs/models.py`](rvs/models.py) wraps the three encoders behind one
