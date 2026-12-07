@@ -1,0 +1,7 @@
+.venv
+.git
+data
+artifacts
+build
+__pycache__
+docs/img/*_dark.png

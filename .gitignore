@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# raw data, image cache and built index artifacts are reproducible (scripts/) or on the HF Hub
+data/
+artifacts/
+build/
+.env

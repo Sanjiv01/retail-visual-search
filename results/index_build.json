@@ -1,0 +1,56 @@
+{
+  "clip": {
+    "n": 10000,
+    "dim": 512,
+    "raw_float32_mb": 20.5,
+    "faiss-flat": {
+      "build_seconds": 0.014,
+      "size_mb": 20.5
+    },
+    "faiss-hnsw": {
+      "build_seconds": 0.386,
+      "size_mb": 23.2
+    },
+    "pgvector-hnsw": {
+      "build_seconds": 6.104,
+      "table_mb": 28.7,
+      "index_mb": 27.3
+    }
+  },
+  "siglip": {
+    "n": 10000,
+    "dim": 768,
+    "raw_float32_mb": 30.7,
+    "faiss-flat": {
+      "build_seconds": 0.018,
+      "size_mb": 30.7
+    },
+    "faiss-hnsw": {
+      "build_seconds": 1.146,
+      "size_mb": 33.4
+    },
+    "pgvector-hnsw": {
+      "build_seconds": 8.659,
+      "table_mb": 42.4,
+      "index_mb": 40.9
+    }
+  },
+  "dinov2": {
+    "n": 10000,
+    "dim": 768,
+    "raw_float32_mb": 30.7,
+    "faiss-flat": {
+      "build_seconds": 0.017,
+      "size_mb": 30.7
+    },
+    "faiss-hnsw": {
+      "build_seconds": 0.864,
+      "size_mb": 33.4
+    },
+    "pgvector-hnsw": {
+      "build_seconds": 6.137,
+      "table_mb": 42.4,
+      "index_mb": 40.9
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "batch_size": 64,
+  "models": {
+    "clip": {
+      "gallery_images_per_sec": 226.3,
+      "n_gallery": 10000
+    },
+    "siglip": {
+      "gallery_images_per_sec": 120.4,
+      "n_gallery": 10000
+    },
+    "dinov2": {
+      "gallery_images_per_sec": 97.2,
+      "n_gallery": 10000
+    }
+  }
+}

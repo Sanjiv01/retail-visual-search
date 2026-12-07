@@ -1,0 +1,28 @@
+model,model_label,corruption,corruption_label,recall@1,recall@10
+clip,CLIP ViT-B/32,none,Phone photo (as shot),0.6246666666666667,0.79
+clip,CLIP ViT-B/32,crop_center,Centre crop 60%,0.4613333333333333,0.668
+clip,CLIP ViT-B/32,crop_offset,Off-centre crop 60%,0.24666666666666667,0.44666666666666666
+clip,CLIP ViT-B/32,rotate_15,Rotate 15°,0.5433333333333333,0.7393333333333333
+clip,CLIP ViT-B/32,rotate_90,Rotate 90°,0.21933333333333332,0.42
+clip,CLIP ViT-B/32,glare,Glare hotspot,0.41333333333333333,0.5846666666666667
+clip,CLIP ViT-B/32,blur,Blur,0.392,0.584
+clip,CLIP ViT-B/32,low_light,Low light + JPEG,0.4786666666666667,0.6646666666666666
+clip,CLIP ViT-B/32,perspective,Perspective skew,0.5906666666666667,0.7673333333333333
+siglip,SigLIP 2 B/16,none,Phone photo (as shot),0.8146666666666667,0.9246666666666666
+siglip,SigLIP 2 B/16,crop_center,Centre crop 60%,0.7413333333333333,0.8913333333333333
+siglip,SigLIP 2 B/16,crop_offset,Off-centre crop 60%,0.5826666666666667,0.762
+siglip,SigLIP 2 B/16,rotate_15,Rotate 15°,0.772,0.8993333333333333
+siglip,SigLIP 2 B/16,rotate_90,Rotate 90°,0.7653333333333333,0.8886666666666667
+siglip,SigLIP 2 B/16,glare,Glare hotspot,0.6973333333333334,0.8426666666666667
+siglip,SigLIP 2 B/16,blur,Blur,0.5933333333333334,0.7566666666666667
+siglip,SigLIP 2 B/16,low_light,Low light + JPEG,0.75,0.8793333333333333
+siglip,SigLIP 2 B/16,perspective,Perspective skew,0.8,0.9193333333333333
+dinov2,DINOv2 ViT-B/14,none,Phone photo (as shot),0.48733333333333334,0.6606666666666666
+dinov2,DINOv2 ViT-B/14,crop_center,Centre crop 60%,0.352,0.5233333333333333
+dinov2,DINOv2 ViT-B/14,crop_offset,Off-centre crop 60%,0.268,0.43866666666666665
+dinov2,DINOv2 ViT-B/14,rotate_15,Rotate 15°,0.44866666666666666,0.648
+dinov2,DINOv2 ViT-B/14,rotate_90,Rotate 90°,0.338,0.54
+dinov2,DINOv2 ViT-B/14,glare,Glare hotspot,0.38533333333333336,0.5846666666666667
+dinov2,DINOv2 ViT-B/14,blur,Blur,0.3393333333333333,0.5173333333333333
+dinov2,DINOv2 ViT-B/14,low_light,Low light + JPEG,0.31733333333333336,0.508
+dinov2,DINOv2 ViT-B/14,perspective,Perspective skew,0.446,0.6213333333333333

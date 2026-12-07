@@ -1,0 +1,17 @@
+{
+  "model": "siglip",
+  "hits": [
+    1051,
+    590,
+    1042,
+    1321
+  ],
+  "failures": {
+    "951": "Duplicate listing. The same drink is in the catalogue under two barcodes. The other one ranks first and the labelled one second, so this counts as a miss at rank 1 even though a shopper would call it correct.",
+    "1335": "Flavour and size variants. Every top result is the right brand and product line. The labelled tub is a dark close-up in the catalogue and ranks 18th.",
+    "61": "Wrong side of the pack. The query photo is the nutrition panel, so it matches other nutrition panels. Nothing of the front is visible.",
+    "9": "Sideways and cluttered. The can is rotated 90 degrees in front of a bookshelf, and the top results are other tall bottles and cans.",
+    "313": "The label is wrong, not the model. The catalogue entry for this barcode shows a different product entirely. The search returns the yogurt that is actually in the photo."
+  },
+  "corruption_demo": 1042
+}

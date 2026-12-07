@@ -1,0 +1,17 @@
+# Runtime for the app. Install torch and torchvision first from the wheel index you need:
+#   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# torchvision is required, not optional: without it transformers falls back to a different
+# image-resize path than the one the published index was embedded with, and scores drift.
+torch>=2.6
+torchvision>=0.21
+transformers>=4.53
+faiss-cpu>=1.9
+numpy>=2.0
+pandas>=2.2
+pyarrow>=17
+pillow>=10.4
+gradio>=6.0,<7
+psycopg[binary]>=3.2
+pgvector>=0.3.6
+huggingface_hub>=0.30
