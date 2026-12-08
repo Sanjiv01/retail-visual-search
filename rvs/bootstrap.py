@@ -1,6 +1,6 @@
 """Fetch the prebuilt index artifacts from the Hugging Face Hub when they are not on disk.
 
-The pipeline in scripts/ produces `artifacts/` locally. For the hosted demo (and
+The pipeline in scripts/ produces `artifacts/` locally. For the container build (and
 for anyone who just wants to run the app) the same folder is published as a Hub
 dataset: metadata, embeddings and one tarball of thumbnails.
 """

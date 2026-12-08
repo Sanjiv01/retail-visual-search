@@ -17,11 +17,32 @@ and measured: images to embeddings, embeddings to a vector index, an upload flow
 benchmark on 1,500 real phone photos.
 
 The app runs CLIP, SigLIP 2 and DINOv2 against FAISS Flat, FAISS HNSW and pgvector, switchable per query.
-**[Run it with one Docker command](#run-it)**: the image holds the app, the models, the index and its own Postgres.
+It runs on your own machine, natively or as [one Docker container](#run-it) that holds the app, the models, the
+index and its own Postgres. The recording and screenshots below are from a local run.
 
 <p align="center">
   <img src="docs/img/demo.gif" alt="Uploading a phone photo and getting ranked matches with scores and latency" width="92%">
 </p>
+
+## The app
+
+**Search.** Upload, paste or shoot a photo, pick the embedding model and the index, and get the ten nearest
+products with their cosine scores. The tiles show what that one query cost: embedding, search and total.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/app_search_dark.png">
+  <img src="docs/img/app_search_light.png" alt="Search tab: a phone photo of a barbecue sauce bottle, the model and index selectors, latency tiles and the ten ranked matches with scores" width="100%">
+</picture>
+
+**Compare models.** The same photo through all three encoders, top five each, with per-model timings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/app_compare_dark.png">
+  <img src="docs/img/app_compare_light.png" alt="Compare tab: top five results for the same photo from CLIP, SigLIP 2 and DINOv2" width="100%">
+</picture>
+
+The app also has a Benchmark tab with the numbers below and a raw JSON view of every response. Timings in the
+screenshots are single queries from a browser session; the medians over 1,500 queries are in the tables.
 
 ## Results at a glance
 
@@ -241,7 +262,7 @@ docker run --rm -p 7860:7860 retail-visual-search       # http://localhost:7860,
 
 The build downloads the prebuilt index (embeddings, metadata and thumbnails, about 400 MB) from the
 [Hugging Face Hub](https://huggingface.co/datasets/sanjivsridhar01/retail-visual-search-index) and the model
-weights. The same image runs as a Hugging Face Docker Space; [`scripts/deploy_space.py`](scripts/deploy_space.py) pushes it.
+weights.
 
 **Or without Docker** (FAISS backends only, add the two `docker compose` lines for pgvector):
 
@@ -284,7 +305,7 @@ rvs/augment.py          the eight phone-photo corruptions
 scripts/00-07_*.py      data, embedding, indexing, evaluation, figures, scale test, screenshots
 results/                metrics.json, benchmark.csv, robustness.csv, scale.json, tables.md
 tests/                  index backends vs brute force, corruptions, dataset parsing
-Dockerfile, start.sh    one-container demo: app + Postgres/pgvector (also the Hugging Face Space image)
+Dockerfile, start.sh    one-container demo: app + Postgres/pgvector
 ```
 
 ## Data and licences

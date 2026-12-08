@@ -1,6 +1,6 @@
 """Publish artifacts/ (metadata, embeddings, thumbnails) as a Hugging Face dataset.
 
-The hosted app and `rvs.bootstrap.ensure_artifacts()` download from here, so the
+The container build and `rvs.bootstrap.ensure_artifacts()` download from here, so the
 demo can be run without re-crawling images or owning a GPU.
 
 Usage: python scripts/publish_index.py [--repo user/name]

@@ -1,11 +1,11 @@
-# One container: Postgres 17 + pgvector, and the Gradio app. Used by the Hugging Face Space.
+# One container: Postgres 17 + pgvector, and the Gradio app.
 FROM pgvector/pgvector:pg17
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 python3-venv python3-pip \
  && rm -rf /var/lib/apt/lists/*
 
-# Hugging Face Spaces run as uid 1000.
+# Run unprivileged: Postgres refuses to start as root.
 RUN useradd -m -u 1000 user
 USER user
 ENV HOME=/home/user \
